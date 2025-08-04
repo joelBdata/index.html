@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campaña de Concientización en Ciberseguridad - Banco Fortuna</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .flowchart-step {
+            border: 2px solid #003049;
+            background-color: #ffffff;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            position: relative;
+        }
+        .flowchart-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #003049;
+            margin: 0.5rem 0;
+        }
+        .flowchart-decision {
+            border-style: dashed;
+            background-color: #f77f00;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+    <!-- Palette: Corporate Blue & Gold -->
+    <!-- NEITHER Mermaid JS NOR SVG were used in this output. -->
+
+    <header class="bg-[#003049] text-white p-8 text-center">
+        <h1 class="text-4xl md:text-5xl font-black mb-2">Seguridad en Banco Fortuna: Juntos Protegemos Nuestro Activo Más Valioso</h1>
+        <p class="text-lg max-w-3xl mx-auto text-[#e2b960]">Nuestros datos y los de nuestros clientes son la base de nuestra confianza. Aprende cómo ser un defensor de la ciberseguridad.</p>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section id="pilares" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-2 text-[#003049]">Los 3 Pilares de la Seguridad de la Información</h2>
+            <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">Nuestra misión se construye sobre estos fundamentos. Tu papel en cada uno es esencial para la integridad del banco.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg shadow-md p-6 text-center transition-transform transform hover:scale-105">
+                    <div class="text-5xl mb-4">🔒</div>
+                    <h3 class="text-2xl font-bold mb-2 text-[#003049]">Confidencialidad</h3>
+                    <p>Mantener la información del banco y los clientes accesible solo para el personal autorizado. Esto incluye datos personales y financieros.</p>
+                    <p class="mt-4 text-sm bg-blue-100 text-blue-800 rounded-full px-3 py-1"><strong>Tu rol:</strong> No reveles información de clientes. Bloquea tu equipo y protege tus credenciales.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center transition-transform transform hover:scale-105">
+                    <div class="text-5xl mb-4">✅</div>
+                    <h3 class="text-2xl font-bold mb-2 text-[#003049]">Integridad</h3>
+                    <p>Asegurar que los datos de las transacciones y los registros no sean alterados, garantizando su precisión y confiabilidad.</p>
+                     <p class="mt-4 text-sm bg-green-100 text-green-800 rounded-full px-3 py-1"><strong>Tu rol:</strong> Sigue los procedimientos para el manejo de datos. Reporta cualquier cambio inesperado en los registros.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center transition-transform transform hover:scale-105">
+                    <div class="text-5xl mb-4">🌐</div>
+                    <h3 class="text-2xl font-bold mb-2 text-[#003049]">Disponibilidad</h3>
+                    <p>Garantizar que nuestros sistemas y servicios bancarios estén siempre operativos para nuestros clientes y colaboradores.</p>
+                     <p class="mt-4 text-sm bg-yellow-100 text-yellow-800 rounded-full px-3 py-1"><strong>Tu rol:</strong> Reporta fallos en los sistemas de inmediato para mantener la continuidad del servicio.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="amenazas" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-2 text-[#003049]">Amenazas que Enfrentamos: ¿Qué Debes Buscar?</h2>
+            <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">La industria financiera es un objetivo principal. Conocer las amenazas te da una ventaja crucial.</p>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold mb-4 text-[#003049]">Vectores de Ataque en Banca</h3>
+                    <p class="text-sm text-gray-600 mb-4">El **phishing** y la **ingeniería social** son las tácticas más usadas para obtener acceso a nuestros sistemas. Un simple clic puede comprometer una cuenta o toda la red.</p>
+                    <div class="chart-container h-80 md:h-96">
+                        <canvas id="threatsChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold mb-4 text-[#003049]">Impacto del Malware</h3>
+                     <p class="text-sm text-gray-600 mb-4">Los ataques con **ransomware** son especialmente peligrosos, ya que pueden detener nuestras operaciones. Otros tipos de malware pueden robar información confidencial de clientes.</p>
+                    <div class="chart-container h-80 md:h-96">
+                        <canvas id="malwareChart"></canvas>
+                    </div>
+                </div>
+                 <div class="bg-white rounded-lg shadow-md p-6 lg:col-span-2">
+                    <h3 class="text-xl font-bold mb-4 text-[#d62828]">Protocolo de Phishing: ¡No Caigas en la Trampa!</h3>
+                    <p class="text-sm text-gray-600 mb-6">Un correo fraudulento puede parecer legítimo. Analiza estas señales clave antes de tomar cualquier acción.</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start"><span class="text-red-500 mr-3 font-bold">!</span><div><strong>Urgencia Ficticia:</strong> "Tu cuenta bancaria será suspendida si no haces clic aquí ahora."</div></li>
+                        <li class="flex items-start"><span class="text-red-500 mr-3 font-bold">!</span><div><strong>Remitente Extraño:</strong> `soporte@banco-f0rtuna.com` en lugar de `seguridad@bancofortuna.com`.</div></li>
+                        <li class="flex items-start"><span class="text-red-500 mr-3 font-bold">!</span><div><strong>Errores de Redacción:</strong> Faltas de ortografía o una gramática extraña que no es propia de un comunicado oficial.</div></li>
+                        <li class="flex items-start"><span class="text-red-500 mr-3 font-bold">!</span><div><strong>Enlaces y Archivos:</strong> Pasa el cursor sobre un enlace para ver su destino real. Nunca descargues adjuntos de correos sospechosos.</div></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section id="proceso-phishing" class="mb-12">
+             <h2 class="text-3xl font-bold text-center mb-2 text-[#003049]">Tu Proceso de Actuación ante un Email Sospechoso</h2>
+             <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">Ante un posible ataque de phishing, actuar correctamente es nuestra mejor defensa. Sigue estos pasos.</p>
+             <div class="flex flex-col items-center">
+                <div class="flowchart-step w-full md:w-1/2"><strong>Paso 1:</strong> Recibes un correo electrónico.</div>
+                <div class="flowchart-arrow">▼</div>
+                <div class="flowchart-step flowchart-decision w-full md:w-1/2"><strong>Paso 2:</strong> ¿Tiene señales de phishing?</div>
+                <div class="w-full flex flex-col md:flex-row justify-center items-center md:items-start space-y-4 md:space-y-0 md:space-x-16 mt-4">
+                    <div class="flex flex-col items-center">
+                        <div class="text-xl font-bold text-red-600 mb-2">SÍ</div>
+                        <div class="flowchart-arrow">▼</div>
+                        <div class="flowchart-step"><strong>Paso 3a:</strong> ¡No hagas clic! No respondas.</div>
+                        <div class="flowchart-arrow">▼</div>
+                        <div class="flowchart-step"><strong>Paso 4a:</strong> Reenvíalo como adjunto a seguridad@bancofortuna.com.</div>
+                        <div class="flowchart-arrow">▼</div>
+                        <div class="flowchart-step bg-[#d62828] text-white"><strong>Paso 5a:</strong> Elimina el correo original de tu bandeja.</div>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="text-xl font-bold text-green-600 mb-2">NO</div>
+                        <div class="flowchart-arrow">▼</div>
+                        <div class="flowchart-step"><strong>Paso 3b:</strong> Procede con normalidad.</div>
+                    </div>
+                </div>
+             </div>
+        </section>
+
+        <section id="habitos" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-2 text-[#003049]">Hábitos para Fortalecer la Seguridad</h2>
+            <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">La seguridad es un proceso constante. Incorpora estas prácticas a tu rutina diaria para proteger a Banco Fortuna.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold mb-2 text-[#f77f00]">Contraseñas Imbatibles</h3>
+                    <p class="text-gray-600">Tu contraseña es el acceso a la información confidencial. Hazla impenetrable.</p>
+                    <div class="text-6xl font-black text-[#f77f00] my-4 text-center">12+</div>
+                    <p class="text-center font-bold">caracteres como mínimo.</p>
+                    <ul class="list-disc list-inside mt-4 space-y-1 text-sm">
+                        <li>Combina mayúsculas, minúsculas, números y símbolos.</li>
+                        <li>Utiliza una contraseña única para cada servicio de Banco Fortuna.</li>
+                        <li>Considera usar un gestor de contraseñas aprobado por el banco.</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold mb-2 text-[#f77f00]">Conexiones Seguras</h3>
+                    <p class="text-gray-600">Al trabajar fuera de la oficina, asegúrate de que tu conexión sea privada. Evita las redes públicas para acceder a nuestros sistemas.</p>
+                    <div class="text-6xl my-4 text-center">🚫</div>
+                    <p class="text-center font-bold">Evita redes Wi-Fi abiertas.</p>
+                     <ul class="list-disc list-inside mt-4 space-y-1 text-sm">
+                        <li>Nunca accedas a información de clientes en una red pública.</li>
+                        <li>Si es necesario, utiliza siempre la VPN corporativa.</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 md:col-span-2 lg:col-span-1">
+                    <h3 class="text-xl font-bold mb-2 text-[#f77f00]">Reporte y Detección</h3>
+                    <p class="text-gray-600">Los errores pueden ocurrir. La detección y el reporte a tiempo minimizan los daños.</p>
+                    <div class="text-6xl my-4 text-center">🚨</div>
+                    <p class="text-center font-bold">Reporta inmediatamente.</p>
+                     <ul class="list-disc list-inside mt-4 space-y-1 text-sm">
+                        <li>Cualquier actividad sospechosa en tus cuentas o las de un cliente.</li>
+                        <li>Cualquier falla en los sistemas de seguridad.</li>
+                        <li>Si crees que has comprometido tu contraseña por error.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="actores" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-2 text-[#003049]">Los Actores en la Ciberseguridad</h2>
+            <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">No todos los expertos en seguridad tienen las mismas intenciones. Es importante saber quién está de nuestro lado.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg shadow-md p-6 flex items-center">
+                    <div class="text-6xl mr-6">⚫</div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-[#d62828]">Sombrero Negro</h3>
+                        <p>Los criminales que buscan robar dinero e información para su beneficio personal. Son nuestra principal amenaza.</p>
+                    </div>
+                </div>
+                 <div class="bg-white rounded-lg shadow-md p-6 flex items-center">
+                    <div class="text-6xl mr-6">⚪</div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-[#003049]">Sombrero Blanco</h3>
+                        <p>Los expertos en seguridad que nos ayudan a encontrar y corregir vulnerabilidades, protegiendo a Banco Fortuna y a nuestros clientes. ¡Tu equipo de TI!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#003049] text-white mt-12 p-8 text-center">
+        <h2 class="text-3xl font-bold mb-4">La Seguridad es Nuestra Máxima Prioridad</h2>
+        <p class="max-w-2xl mx-auto mb-4">Tu vigilancia y compromiso son la clave. Si tienes dudas, siempre pregunta.</p>
+        <a href="mailto:seguridad@bancofortuna.com" class="bg-[#e2b960] hover:bg-[#f77f00] text-gray-800 font-bold py-3 px-6 rounded-lg transition-colors">
+            Contacta a Seguridad
+        </a>
+    </footer>
+
+    <script>
+        function wrapLabel(label, maxWidth) {
+            const words = label.split(' ');
+            let lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if ((currentLine + ' ' + words[i]).length > maxWidth) {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                } else {
+                    currentLine += ' ' + words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            }
+            return label;
+        };
+
+        const threatsData = {
+            labels: ['Phishing e Ingeniería Social', 'Malware y Ransomware', 'Vulnerabilidades del Sistema', 'Errores Humanos', 'Amenazas Internas'],
+            datasets: [{
+                label: 'Frecuencia de Ataques (%)',
+                data: [85, 8, 3, 2, 2],
+                backgroundColor: ['#d62828', '#f77f00', '#003049', '#e2b960', '#fcbf49'],
+                borderColor: '#ffffff',
+                borderWidth: 2
+            }]
+        };
+
+        const malwareData = {
+            labels: ['Ransomware', 'Spyware', 'Troyanos Bancarios', 'Keyloggers', 'Adware'],
+            datasets: [{
+                label: 'Distribución de Malware',
+                data: [45, 20, 15, 10, 10],
+                backgroundColor: ['#d62828', '#f77f00', '#003049', '#e2b960', '#fcbf49'],
+                hoverOffset: 4
+            }]
+        };
+
+        const chartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'top',
+                    labels: {
+                        color: '#003049'
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    }
+                }
+            },
+            scales: {
+                 x: {
+                    ticks: {
+                        color: '#003049',
+                        callback: function(value, index, values) {
+                            const label = this.getLabelForValue(value);
+                            return label.length > 16 ? wrapLabel(label, 16) : label;
+                        }
+                    }
+                },
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        color: '#003049'
+                    }
+                }
+            }
+        };
+
+        const doughnutOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'right',
+                     labels: {
+                        color: '#003049'
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    }
+                }
+            }
+        };
+
+        window.onload = function() {
+            const threatsCtx = document.getElementById('threatsChart').getContext('2d');
+            new Chart(threatsCtx, {
+                type: 'bar',
+                data: threatsData,
+                options: chartOptions
+            });
+
+            const malwareCtx = document.getElementById('malwareChart').getContext('2d');
+            new Chart(malwareCtx, {
+                type: 'doughnut',
+                data: malwareData,
+                options: doughnutOptions
+            });
+        };
+    </script>
+</body>
+</html>
